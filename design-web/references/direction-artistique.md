@@ -92,7 +92,7 @@ Une seule mauvaise réponse suffit pour reprendre l’écran avant de le présen
 
 ## 7. Faire choisir
 
-- Direction ouverte ou refus précédent. Préparer deux idées réellement différentes, dans deux dossiers, avec le vrai contenu. Ce format permet de comparer et de trancher tout de suite. Changer seulement la couleur ne compte pas comme une seconde idée.
+- Direction ouverte ou refus précédent, sauf si la personne a choisi une seule V1. Préparer deux idées réellement différentes, dans deux dossiers, avec le vrai contenu. Ce format permet de comparer et de trancher tout de suite. Changer seulement la couleur ne compte pas comme une seconde idée.
 - Après un refus, remettre la version précédente si elle est demandée. Noter ce qui était visible à l’écran, puis changer d’idée. Ajouter du décor à la version refusée a déjà échoué.
 - Une direction présentée n’est pas validée. Attendre l’accord avant de la décliner partout.
 - Ne modifier ce skill qu’à partir d’un résultat approuvé. L’idée d’un projet reste dans ce projet. La salle éteinte et la couleur plein écran ne sont pas des modèles à replacer ailleurs.

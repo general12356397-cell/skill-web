@@ -10,6 +10,7 @@ Un skill pour **Claude Code** et **Codex** qui aide à concevoir des sites clair
 
 ## Ce qu'il fait
 
+- **Te laisser choisir le départ.** Une V1 tout de suite, ou une quinzaine de questions sur l'ambiance, les couleurs, la police, les images et les animations.
 - **Trouver une idée avant d'assembler des sections.** Une phrase qui décide du fond, du mouvement et du premier écran, puis une grille pour repérer une page interchangeable avant de la montrer.
 - **Se faire comprendre au premier regard.** Un métier, une action principale, des mots courants.
 - **Écrire les textes.** Titres, boutons, erreurs et confirmations, avec des exemples faibles et leur réécriture.
@@ -51,7 +52,7 @@ Ouvre ensuite une nouvelle session.
 Certaines IA voient la liste des fichiers d'un zip sans pouvoir les lire. Utilise alors [`design-web-complet.md`](design-web-complet.md), qui réunit les règles et le code du modèle dans un seul fichier. Télécharge-le, joins-le à ta conversation, puis écris par exemple :
 
 ```text
-Lis ce fichier en entier, puis crée un site pour une boutique de fauteuils en suivant ses règles. Commence par me donner l'idée du site en une phrase.
+Lis ce fichier en entier, puis crée un site pour une boutique de fauteuils en suivant ses règles. Commence par me demander si je veux une V1 ou des questions.
 ```
 
 ## L'utiliser
@@ -70,11 +71,22 @@ Ce site fait trop généré. Garde les prix et le parcours, change l'idée.
 Vérifie cette page sur téléphone et dis-moi ce qui peut casser.
 ```
 
+Pour un nouveau site, il te demande d'abord comment partir. Tu peux aussi le dire toi-même :
+
+```text
+Fais-moi une V1 direct pour mon salon de coiffure.
+```
+
+```text
+Pose-moi des questions d'abord pour le site de mon garage.
+```
+
 ## Ce qu'il y a dedans
 
 | Fichier | Contenu |
 |---|---|
 | [`SKILL.md`](design-web/SKILL.md) | Les règles principales et le chemin à suivre |
+| [`questions.md`](design-web/references/questions.md) | Le choix entre V1 et questions, et les quatre séries de questions |
 | [`direction-artistique.md`](design-web/references/direction-artistique.md) | Trouver une idée, éviter l'assemblage automatique, faire choisir |
 | [`conception.md`](design-web/references/conception.md) | Ordre de page, textes, parcours de demande |
 | [`boutiques.md`](design-web/references/boutiques.md) | Offres, prix, panier, compte, téléphone |

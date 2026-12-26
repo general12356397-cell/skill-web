@@ -7,6 +7,15 @@ description: "Concevoir, rédiger ou auditer des sites et interfaces web en UX/U
 
 **Limiter les choix au strict nécessaire.** Une préférence du visiteur change-t-elle le résultat ou le coût ? Lui poser la question uniquement si sa réponse est nécessaire. Prendre en charge les décisions techniques et réversibles. Préserver son consentement et lui laisser l’initiative de tout envoi, paiement ou rendez-vous.
 
+## Proposer le départ
+
+Pour créer ou refaire un site, poser d’abord cette question, avant tout code.
+
+1. **Une V1 tout de suite.** Choisir la direction soi-même et montrer un résultat à corriger.
+2. **Des questions d’abord.** Une quinzaine, en séries courtes, sur l’ambiance, les couleurs, la police, les images et les animations.
+
+Attendre la réponse, puis suivre [Départ et questions](references/questions.md). Sauter cette étape si la demande y répond déjà, pour une retouche, un audit ou une simple question. Si personne ne peut répondre, faire la V1.
+
 ## Faire comprendre au premier regard
 
 Concevoir chaque écran pour une personne pressée qui le parcourt du regard. Dès le premier écran, faire comprendre le métier et proposer une seule action principale. Le visiteur doit voir ce qu’il y gagne et quoi faire ensuite sans lire un paragraphe, faire un calcul ni deviner où cliquer.
@@ -30,7 +39,7 @@ Une retouche ciblée garde l’identité en place et ne déclenche pas cette ét
 ## Déterminer le degré de fidélité
 
 1. Lire la demande actuelle, les décisions locales et les références fournies. Repérer ce que la personne a **validé**, ce qu’elle a **désigné** et ce qui reste libre. Une question appelle une réponse. Pour une retouche, garder le reste intact.
-2. Choisir le bon niveau dans ce tableau. En cas de doute réversible, prendre l’interprétation la plus locale, l’annoncer brièvement puis avancer. Ne poser qu’une question groupée si le choix conditionne réellement la livraison.
+2. Choisir le bon niveau dans ce tableau. En cas de doute réversible, prendre l’interprétation la plus locale, l’annoncer brièvement puis avancer. Une fois le départ choisi, ne poser qu’une question groupée si le choix conditionne réellement la livraison.
 3. Confronter les maquettes au parcours réel. Observer aussi ce qu’il se passe après le clic, au retour, au rechargement et sur un petit téléphone. Quand deux versions divergent, la correction explicite la plus récente sur **ce point** prévaut.
 
 | Ce que la personne dit | Ce que l’on conserve | Ce que l’on crée |
@@ -45,6 +54,7 @@ Une retouche ciblée garde l’identité en place et ne déclenche pas cette ét
 
 ## Lire selon le besoin
 
+- **Commencer un site, choisir entre une V1 et des questions** → [Départ et questions](references/questions.md). Quatre séries prêtes à adapter au métier.
 - **Interpréter une remarque, comprendre sa raison ou éviter de la reproduire** → [Registre des remarques](references/remarques.md). Les motifs énoncés, les effets observables et les hypothèses y sont distingués.
 - **Créer, écrire ou corriger** → [Direction, textes et parcours](references/conception.md). Pour un estimateur, lire la section 5 sur la saisie, le calcul et le passage au contact.
 - **Retrouver ce style précis** → [Recette de la famille éditoriale](references/famille-editoriale.md), [fiche de projet à dupliquer](references/modele-de-site.md) et [exemple Escale](assets/escale/index.html). Copier le dossier `assets/escale/` entier dans une nouvelle destination autorisée, jamais par-dessus un site existant. Lire [le guide d’adaptation](references/adapter-escale.md) avant de le modifier.
