@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 740">
+<defs>
+  <pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="8" fill="#ffdb9c"/></pattern>
+  <pattern id="q" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-26)"><rect width="3" height="9" fill="#ffdb9c"/></pattern>
+  <linearGradient id="brume"><stop stop-color="#ffdb9c" stop-opacity="0"/><stop offset="1" stop-color="#ffdb9c"/></linearGradient>
+  <linearGradient id="mur"><stop stop-color="#ffdb9c"/><stop offset=".67" stop-color="#ffdb9c"/><stop offset="1" stop-color="#ffdb9c" stop-opacity=".36"/></linearGradient>
+  <path id="roc" d="M54 691l40-70 24-12 11-35 41-35 18-47 39-15 18-30 34-21 29-30 28 10 22-6 18 17 50-34v360H0l15-30Z"/>
+  <path id="cypres" d="M0 0q-1-52-3-55c-15-4-7-23-15-40l3-6-5-30 5-6-2-12 6-12q5-13 6-36l6-15q12 42 10 58l4 4-1 9 7 23-3 13 3 16-9 31-6 5 2 51Z"/>
+  <mask id="fen"><rect width="425" height="740" fill="#ffdb9c"/><g fill="black">
+  <path d="M270 255v-21a5 5 0 0 1 10 0v21zm-5 68v-25a6 6 0 0 1 12 0v25zm-11 105v-39a11 11 0 0 1 22 0v39zM250 183h57l2 16h-65z"/>
+  <path d="m252 264 57 3 4 16-65-4zm-11 70 76 1 4 21-85-1z"/></g></mask>
+</defs>
+<g fill="#ffdb9c">
+<path fill="url(#brume)" opacity=".6" d="M1 43l266 84v15L2 168Z"/>
+<path d="M279 82V34h4v48zm2-38q24-16 51-5-26-3-51 15zM248 115l9-7q4-17 23-23 17 5 25 23l8 8zm9 7h6v27h-6zm43 0h5v27h-5zm-31 0h5v27h-5zm20 0h5v27h-5zM239 157h84l-4 10-12 6h-56l-10-6z"/>
+<circle cx="281" cy="80" r="6"/><circle cx="282" cy="135" r="6"/>
+<g fill="none" stroke="#ffdb9c" stroke-width="3.5"><path d="M241 158v-16h80v16m-71-15v15m61-15v15m-48-15v15m32-15v15m-14 0v-14"/></g>
+<path fill="url(#mur)" mask="url(#fen)" d="M254 173h52l24 240-38 27-72 19q24-120 34-286Z"/>
+<path d="M300 178l24 235 6-5-25-232zM257 205l-6 54 8-53zM247 286l-5 39 9-39z"/>
+<use href="#cypres" transform="translate(405 427) scale(1.14 1.38)"/><use href="#cypres" transform="translate(369 415) scale(.68 .82)" opacity=".72"/>
+<use href="#cypres" transform="translate(204 498) scale(.56 .72)"/>
+<use href="#roc" fill="url(#p)" opacity=".8"/>
+<path d="M0 734l52-46 46-71 17 2 17-46 41-36 17-51 37-13 17-29 33-17 36-35 30 16 27-11 14 13 41-30v26l-38 18-36 39-27-15-55 64-42 14-25 55-53 28-9 31-30 3-60 77z"/>
+<path fill="url(#q)" d="M398 425l-27 97-47 48-30 13-67 91-68 44-2 22h268V408z"/>
+<path d="M77 740l32-42 38-19 37-37 7-29 61-70 26-11 23-24-50 85-22 4-41 68-27 16-36 59zm169 0 70-67 22-41 47-42 40-65v69l-37 19-42 63-28 8-27 56z"/>
+<path d="M132 121q23-9 37 1 6-19 31-21-18 5-29 29-16-12-39-9zm-60 51q13-10 28-5 2-11 23-17-15 6-21 23-15-8-30-1zM188 59q17-4 26 6 8-14 24-10-14 1-23 15-11-11-27-11z"/>
+</g></svg>

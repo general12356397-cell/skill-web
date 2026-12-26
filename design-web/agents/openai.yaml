@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design web"
+  short_description: "Concevoir, écrire et vérifier un site dans ton style"
+  default_prompt: "Utilise $design-web pour créer ou revoir ce site en tenant compte de mon métier, des références et des choix déjà validés."

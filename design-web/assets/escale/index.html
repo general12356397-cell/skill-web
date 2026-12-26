@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr" data-encre="pin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Atelier Escale · Affiches de voyage à composer</title>
+  <meta name="description" content="Composez une affiche de voyage en choisissant votre lieu, un paysage et une encre. Modèle interactif local.">
+  <script>
+    // Choix local, relu avant le dessin de la page. Adapter la clé au nouveau projet.
+    try {
+      const encre = localStorage.getItem('escale.encre.v1');
+      if (['pin','argile','bleu'].includes(encre)) document.documentElement.dataset.encre = encre;
+    } catch {}
+  </script>
+  <link rel="icon" href="soleil.svg">
+  <script>
+    if (location.protocol !== 'file:') {
+      for (const nom of ['instrument','italique','geist']) {
+        const lien=document.createElement('link');
+        lien.rel='preload'; lien.as='font'; lien.type='font/woff2'; lien.crossOrigin='anonymous';
+        lien.href='polices/'+nom+'.woff2'; document.head.append(lien);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="atelier.js"></script>
+</head>
+<body>
+<a class="skip" href="#lieu">Composer mon affiche</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs">
+  <symbol id="fleche" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+  <symbol id="mer" viewBox="0 0 24 24"><path d="M2 15q2-3 5 0t5 0 5 0 5 0M2 20q2-3 5 0t5 0 5 0 5 0M3 10h18M7 10a5 5 0 1 1 10 0"/></symbol>
+  <symbol id="alpes" viewBox="0 0 24 24"><path d="M2 20 12 3l10 17zM7.5 11l3 1.5L13 10l3.5 1.5"/></symbol>
+  <symbol id="ville" viewBox="0 0 24 24"><path d="M3 21V10l6-5 5 4v12M7 21v-5a2 2 0 0 1 4 0v5M14 12l7-3v12M1 21h22M9 9v1"/></symbol>
+  <symbol id="cap" viewBox="0 0 48 40">
+    <path d="M2 26h44M7 31h34m-27 5h20" stroke-width="2.6"/>
+    <path fill="currentColor" stroke="none" d="M10 23a14 14 0 0 1 28 0Z"/>
+    <path d="M24 1v5M13 4l2.5 4m-11 4 4 2M35 4l-2.5 4m11 4-4 2M1 20h5m36 0h5" stroke-width="2.4"/>
+  </symbol>
+</svg>
+<main>
+  <!-- A. Un seul geste principal, les autres entrées retrouvent sa sélection. -->
+  <section id="debut" class="hero aplat" aria-labelledby="titre">
+    <div class="paysage" aria-hidden="true">
+      <div class="voilier"></div><div class="phare"></div><div class="houle"></div>
+    </div>
+    <header class="haut large">
+      <a class="marque" href="#debut"><svg aria-hidden="true"><use href="#cap"/></svg><span>Atelier <em>Escale</em></span></a>
+      <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav aria-label="Navigation principale" id="navigation">
+        <a href="#affiches">Affiches</a><a href="#formats">Formats et tarifs</a><a href="#questions">Questions</a>
+      </nav>
+      <button class="pilule" data-composer>Composer <svg class="diag" aria-hidden="true"><use href="#fleche"/></svg></button>
+
+    </header>
+    <div class="centre">
+      <h1 id="titre">Votre voyage<br><em>en affiche.</em></h1>
+      <p class="intro">Écrivez le nom d’un lieu et choisissez le paysage de votre affiche.</p>
+      <noscript>Activez JavaScript pour composer une affiche sur cet appareil.</noscript>
+      <div id="outil">
+        <form id="composition" class="papier">
+          <label class="sr" for="lieu">Nom du lieu à inscrire sur l’affiche</label>
+          <input type="text" id="lieu" required maxlength="32" placeholder="Un lieu… Tanger, Capri, Oran" autocomplete="off" aria-describedby="erreur-lieu">
+          <div class="outils">
+            <fieldset><legend class="sr">Encre de l’affiche et du site</legend>
+              <label><input type="radio" name="encre" value="pin" checked><span class="sr">Pin</span></label>
+              <label><input type="radio" name="encre" value="argile"><span class="sr">Argile</span></label>
+              <label><input type="radio" name="encre" value="bleu"><span class="sr">Outremer</span></label>
+            </fieldset>
+            <span class="teinte" id="nom-encre">Encre</span>
+            <button type="submit" class="rond" aria-label="Voir mon affiche"><svg aria-hidden="true"><use href="#fleche"/></svg></button>
+          </div>
+          <p id="erreur-lieu" class="erreur" role="alert"></p>
+        </form>
+        <div class="choix" role="group" aria-label="Choisir un paysage">
+          <button data-scene="mer" aria-pressed="false"><svg aria-hidden="true"><use href="#mer"/></svg>Bord de mer</button>
+          <button data-scene="alpes" aria-pressed="false"><svg aria-hidden="true"><use href="#alpes"/></svg>Montagne</button>
+          <button data-scene="ville" aria-pressed="false"><svg aria-hidden="true"><use href="#ville"/></svg>Vieille ville</button>
+        </div>
+        <section id="apercu" hidden aria-labelledby="titre-apercu">
+          <div id="tirage"></div>
+          <div class="legende">
+            <p class="rubrique">Votre composition</p>
+            <h2 id="titre-apercu" tabindex="-1"></h2>
+            <p id="resume"></p>
+            <div class="actions"><a id="sauver" class="pilule" download="affiche.svg">Télécharger le SVG <svg class="bas" aria-hidden="true"><use href="#fleche"/></svg></a><button data-composer>Modifier</button></div>
+            <button class="lien" data-demande="papier">Préparer un tirage papier</button>
+          </div>
+        </section>
+        <div id="contact-haut"></div>
+        <p id="etat" role="status" class="sr"></p>
+      </div>
+    </div>
+    <a class="suite" href="#affiches">Voir les affiches <svg aria-hidden="true" class="bas"><use href="#fleche"/></svg></a>
+  </section>
+
+  <!-- B. Le modèle illustre des propositions, sans inventer de références clients. -->
+  <section class="bloc large" id="affiches" aria-labelledby="galerie-titre">
+    <div class="depart">
+      <h2 id="galerie-titre">Trois <em>paysages.</em></h2>
+      <p>Les dessins sont des exemples. Choisissez celui qui vous plaît pour y inscrire votre propre destination.</p>
+    </div>
+    <div class="galerie" id="exemples"></div>
+    
+  </section>
+
+  <!-- C. Tarifs et options de démonstration. Modifier le catalogue dans atelier.js. -->
+  <section id="formats" aria-labelledby="formats-titre">
+    <div class="large bloc">
+      <div class="depart">
+        <div><p class="rubrique">Tarifs de démonstration</p><h2 id="formats-titre">Les <em>formats.</em></h2></div>
+        <p class="inclus">Le fichier numérique <em>inclus</em><span>Vous le gardez aussi avec chaque tirage.</span></p>
+      </div>
+      <div id="gamme"></div>
+      <div class="option papier">
+        <div><h3>Un autre format <button id="info" type="button" aria-label="Détails des formats sur mesure" aria-controls="precision" aria-describedby="precision" aria-expanded="false">i</button></h3>
+          <p id="precision" hidden>Indiquez les dimensions en centimètres et le nombre de tirages dans votre demande.</p></div>
+        <p>Pour un mur entier ou une série de petits cadres, nous adaptons les dimensions sur devis.</p>
+        <button class="cadre" data-demande="special">Préciser les dimensions <svg class="diag" aria-hidden="true"><use href="#fleche"/></svg></button>
+      </div>
+      <div id="contact-prix"></div>
+    </div>
+  </section>
+  <!-- D. Fin du parcours -->
+  <section id="questions" class="large bloc grille" aria-labelledby="faq-titre">
+    <div><p class="rubrique">Questions fréquentes</p><h2 id="faq-titre">Bon <em>à savoir.</em></h2></div>
+    <div>
+      <details><summary>Puis-je changer le nom du lieu ?</summary><p>Oui. Choisissez un dessin et remplacez le texte dans la barre. La composition affiche le nom que vous lui donnez. Le paysage reste celui du modèle choisi.</p></details>
+      <details><summary>Comment garder mon affiche ?</summary><p>Sous votre aperçu, choisissez « Télécharger le SVG ». Vous pouvez ouvrir ce fichier dans un navigateur ou dans un éditeur vectoriel.</p></details>
+      <details><summary>Comment comparer deux couleurs ?</summary><p>Changez l’encre dans la barre, puis téléchargez chaque version. Seule la dernière couleur choisie est mémorisée dans ce navigateur si le stockage est disponible.</p></details>
+      <details><summary>Est-ce que je peux commander un tirage ici ?</summary><p>Cette démonstration vous permet de préparer un fichier de demande. Aucune commande, aucun paiement et aucun envoi à un atelier ne sont effectués.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="aplat">
+  <div class="large">
+    <div class="liens">
+      <a class="marque" href="#debut"><svg aria-hidden="true"><use href="#cap"/></svg><span>Atelier <em>Escale</em></span></a>
+      <nav aria-label="Pied de page"><a href="#affiches">Affiches</a><a href="#formats">Formats et tarifs</a><a href="#questions">Questions</a></nav>
+      <button class="pilule" data-demande="papier">Préparer un tirage <svg class="diag" aria-hidden="true"><use href="#fleche"/></svg></button>
+    </div>
+    <div id="contact-bas"></div>
+    <div class="signature" aria-hidden="true">Escale</div>
+    <div class="mentions"><span>Atelier fictif · Modèle local</span><a href="#debut">Haut de page ↑</a></div>
+  </div>
+</footer>
+<!-- Un formulaire unique. Aucun envoi dans ce modèle. -->
+<form id="demande" class="papier" hidden>
+  <div class="entete"><h3 id="offre">Préparer ma demande</h3><button type="button" id="fermer" aria-label="Fermer la demande">×</button></div>
+  <p id="prix"></p>
+  <div class="saisie">
+    <label>Lieu à illustrer<input id="destination" required maxlength="32" autocomplete="off" aria-describedby="erreur-destination"><span class="erreur" id="erreur-destination" role="alert"></span></label>
+    <label>Paysage<select id="illustration"><option value="mer">Bord de mer</option><option value="alpes">Montagne</option><option value="ville">Vieille ville</option></select></label>
+  </div>
+  <label>Précisions <span id="aide-detail">(facultatif)</span><textarea id="detail" rows="2" maxlength="500" aria-describedby="erreur-detail"></textarea><span id="erreur-detail" class="erreur" role="alert"></span></label>
+  <div class="saisie fin">
+    <label>E-mail de réponse (facultatif)<input id="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="200" aria-describedby="erreur-mail"><span class="erreur" id="erreur-mail" role="alert"></span></label>
+    <button type="submit" class="valider">Télécharger ma demande ↓</button>
+  </div>
+  <p class="usage">Votre e-mail reste dans le fichier téléchargé. Rien n’est envoyé à l’atelier.</p>
+  <p role="status" id="retour"></p>
+</form>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="26" viewBox="0 0 18 26">
+  <defs>
+    <path id="beam" d="M5 3Q9 3 9 6Q9 3 13 3M9 6V20M5 23Q9 23 9 20Q9 23 13 23"/>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <use href="#beam" stroke="white" stroke-width="4"/>
+    <use href="#beam" stroke="#111322" stroke-width="2"/>
+  </g>
+</svg>

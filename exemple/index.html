@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#04060a">
+<title>Veille, PC sur mesure</title>
+<meta name="description" content="Exemple fictif. Une pièce noire, le PC qu'on touche s'allume.">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* L'idée : la pièce est noire, le PC qu'on touche s'allume. Les autres attendent dans l'ombre.
+   --t est le côté de la photo. La taille et la place des trois PC en dépendent. */
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@property --lueur{syntax:"<color>";inherits:true;initial-value:#17386b}
+*{box-sizing:border-box;margin:0}
+:root{--noir:#04060a;--texte:#f3f5f9;--doux:#a3acbb;--lueur:#17386b;--bord:clamp(1.25rem,4vw,5rem);
+  --t:min(91svh,74vw);--haut:-5svh;--ecart:calc(var(--t)*.74);transition:--lueur 1.1s}
+html{font-size:clamp(100%,calc(50% + min(.56vw,1vh)),165%);background:var(--noir)}
+body{font:400 1.0625rem/1.4 Geist,system-ui,sans-serif;color:var(--texte);background:var(--noir);height:100svh;min-height:30rem;position:relative;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block}
+:focus-visible{outline:2px solid var(--texte);outline-offset:4px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* La lumière dans la pièce vient du PC allumé */
+.salle{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.salle::before{content:"";position:absolute;left:50%;top:calc(var(--haut) + var(--t)*.56);width:calc(var(--t)*2.1);height:calc(var(--t)*1.25);translate:-50% -50%;
+  background:radial-gradient(closest-side,color-mix(in oklab,var(--lueur) 62%,transparent),color-mix(in oklab,var(--lueur) 20%,transparent) 48%,transparent);transition:opacity .9s}
+.salle.eteinte::before{opacity:0}
+
+.pc{position:absolute;left:50%;top:var(--haut);width:var(--t);height:var(--t);margin-left:calc(var(--t)/-2);padding:0;
+  transform:translateX(calc(var(--place)*var(--ecart))) scale(.8);transform-origin:50% 88%;transition:transform 1s cubic-bezier(.2,.75,.15,1);z-index:1}
+.pc[data-place="0"]{transform:none;z-index:2}
+.pc img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.pc .on{opacity:0;transition:opacity .45s}
+.pc.allume .on{opacity:1;animation:demarrage 1.1s .15s backwards}
+.pc.saute{transition:none;animation:arrive .9s}
+@media (hover:hover){.pc:not(.allume):hover .on{opacity:.5}}
+.pc:focus-visible{outline:0}.pc:focus-visible::after{content:"";position:absolute;inset:13% 17% 1%;border:2px solid var(--texte);border-radius:1rem}
+@keyframes demarrage{0%{opacity:0}22%{opacity:.4}38%{opacity:.16}100%{opacity:1}}
+@keyframes arrive{from{opacity:0}}
+
+/* Le peu de texte */
+.tete{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:1.25rem var(--bord)}
+.marque{font-size:1.25rem;font-weight:500;letter-spacing:-.02em}
+.tete button{min-height:2.75rem}
+.pied{position:absolute;inset:auto 0 0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:0 var(--bord) clamp(1.5rem,4.4svh,3rem);pointer-events:none}
+.pied>*{pointer-events:auto}
+h1{font-weight:250;font-size:min(10.5vw,20svh);line-height:.8;letter-spacing:-.055em;margin-left:-.05em;padding-bottom:.06em}
+.achat{display:flex;align-items:center;gap:1.75rem}
+.prix{font-size:1.75rem;font-weight:300;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plein{min-height:3.5rem;padding:0 1.75rem;border-radius:1.75rem;background:var(--texte);color:#080b12;font-weight:500;white-space:nowrap;transition:background .2s}
+.plein:hover{background:#fff}
+.change{animation:arrive .7s}
+
+/* Le panier reprend l'idée : vide, le PC est éteint */
+dialog{margin:auto;border:0;padding:0;width:min(30rem,calc(100vw - 2rem));max-height:calc(100svh - 2rem);overflow:auto;border-radius:1.75rem;background:#0b0e15;color:var(--texte)}
+dialog::backdrop{background:rgb(2 3 6/.88)}
+.vue{position:relative;height:min(19rem,40svh);overflow:hidden}
+.vue img{position:absolute;left:50%;top:50%;height:112%;aspect-ratio:1;translate:-50% -54%}
+.vue .on{transition:opacity .7s}.vide .vue .on{opacity:0}
+.corps{padding:0 1.75rem 1.75rem}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:1.625rem;font-weight:300;letter-spacing:-.02em}
+.ligne h2{font:inherit;letter-spacing:inherit}
+.corps .plein{width:100%;margin-top:1.25rem}
+.suite{display:flex;justify-content:space-between;margin-top:.5rem}
+.suite button{min-height:2.75rem;color:var(--doux)}.suite button:hover{color:var(--texte)}
+.vide .suite #retirer{display:none}.vide .suite{justify-content:center}
+.fictif{color:var(--doux);font-size:.9375rem;min-height:1.4em;margin-top:.25rem}
+
+@media (max-width:48rem),(max-aspect-ratio:1/1){
+  :root{--t:min(112vw,60svh);--haut:5svh;--ecart:max(calc(var(--t)*.62),calc(50vw + var(--t)*.17))}
+  .pied{flex-direction:column;align-items:stretch;gap:1.375rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+  h1{font-size:min(23vw,15svh)}
+  .achat{justify-content:space-between}.plein{min-height:3.75rem;border-radius:1.875rem;font-size:1.125rem}
+}
+@media (max-height:30rem) and (min-aspect-ratio:1/1){body{min-height:0}h1{font-size:18svh}.pied{padding-bottom:1rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,:root{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="tete"><span class="marque">Veille</span><button type="button" id="panier">Panier <span id="nombre">0</span></button></header>
+<main>
+  <div class="salle eteinte" id="salle"></div>
+  <div class="pied">
+    <h1 id="nom">Abysse</h1>
+    <div class="achat"><p class="prix" id="prix">2 490 €</p><button class="plein" type="button" id="ajouter">Ajouter au panier</button></div>
+  </div>
+  <p class="lu" role="status" id="annonce"></p>
+</main>
+
+<dialog id="caisse" aria-labelledby="c-nom">
+  <div class="vue"><img class="off" alt=""><img class="on" alt=""></div>
+  <div class="corps">
+    <div class="ligne"><h2 id="c-nom"></h2><span id="c-prix"></span></div>
+    <p class="fictif" id="c-note"></p>
+    <button class="plein" type="button" id="commander"></button>
+    <div class="suite"><button type="button" id="retirer">Retirer</button><button type="button" id="fermer">Fermer</button></div>
+  </div>
+</dialog>
+
+<script>
+/* Marque, modèles et prix fictifs. */
+const PC = [
+  { id: "abysse", nom: "Abysse", prix: 2490, lueur: "#17386b" },
+  { id: "givre", nom: "Givre", prix: 1990, lueur: "#4a5a72" },
+  { id: "onyx", nom: "Onyx", prix: 1690, lueur: "#1b2f86" }
+];
+const $ = id => document.getElementById(id), salle = $("salle"), euros = n => n.toLocaleString("fr-FR").replace(/\s/g, "\u00a0") + "\u00a0€";
+const demande = new URLSearchParams(location.search).get("pc");
+let actif = Math.max(0, PC.findIndex(p => p.id === demande)), panier = null, glisse = 0;
+
+salle.innerHTML = PC.map(p => `<button class="pc" type="button"><img class="off" src="${p.id}-off.webp" alt="" draggable="false"><img class="on" src="${p.id}-on.webp" alt="" draggable="false"></button>`).join("");
+const boites = [...salle.children];
+
+/* Range les trois PC autour de celui qu'on a touché, puis l'allume. */
+function allumer(n, debut) {
+  const avant = boites.map(b => +b.dataset.place);
+  actif = (n + PC.length) % PC.length;
+  const p = PC[actif];
+  boites.forEach((b, i) => {
+    let place = (i - actif + PC.length) % PC.length; if (place === 2) place = -1;
+    b.classList.toggle("saute", !debut && Math.abs(place - avant[i]) > 1);
+    b.dataset.place = place; b.style.setProperty("--place", place);
+    b.classList.toggle("allume", place === 0);
+    b.setAttribute("aria-label", place ? `Allumer ${PC[i].nom}, ${euros(PC[i].prix)}` : `Éteindre ${p.nom}`);
+  });
+  salle.classList.remove("eteinte");
+  document.documentElement.style.setProperty("--lueur", p.lueur);
+  for (const [id, texte] of [["nom", p.nom], ["prix", euros(p.prix)]]) {
+    $(id).textContent = texte; $(id).classList.remove("change"); void $(id).offsetWidth; $(id).classList.add("change");
+  }
+  if (!debut) $("annonce").textContent = `${p.nom}, ${euros(p.prix)}`;
+}
+boites.forEach((b, i) => b.onclick = () => {
+  if (Math.abs(glisse) > 40) return;
+  if (i !== actif) return allumer(i);
+  const allume = b.classList.toggle("allume"); salle.classList.toggle("eteinte", !allume);
+  b.setAttribute("aria-label", `${allume ? "Éteindre" : "Allumer"} ${PC[i].nom}`);
+});
+
+/* Au doigt, on fait glisser. Au clavier, les flèches. */
+let depart = null;
+salle.addEventListener("pointerdown", e => { depart = e.clientX; glisse = 0; });
+addEventListener("pointerup", e => { if (depart === null) return; glisse = e.clientX - depart; depart = null; if (Math.abs(glisse) > 40) allumer(actif + (glisse < 0 ? 1 : -1)); });
+addEventListener("pointercancel", () => { depart = null; });
+addEventListener("keydown", e => { if ($("caisse").open) return; if (e.key === "ArrowRight") allumer(actif + 1); if (e.key === "ArrowLeft") allumer(actif - 1); });
+
+/* Panier : vide, le PC est éteint. */
+function caisse() {
+  const p = panier ?? PC[actif], [off, on] = $("caisse").querySelectorAll(".vue img");
+  off.src = `${p.id}-off.webp`; on.src = `${p.id}-on.webp`;
+  $("caisse").classList.toggle("vide", !panier);
+  $("c-nom").textContent = panier ? p.nom : "Panier vide"; $("c-prix").textContent = panier ? euros(p.prix) : "";
+  $("c-note").textContent = panier ? "Livraison offerte" : ""; $("commander").textContent = panier ? "Commander" : "Voir les PC";
+  $("nombre").textContent = panier ? 1 : 0;
+}
+$("ajouter").onclick = () => { panier = PC[actif]; caisse(); $("caisse").showModal(); };
+$("panier").onclick = () => { caisse(); $("caisse").showModal(); };
+$("retirer").onclick = () => { panier = null; caisse(); $("commander").focus(); };
+$("fermer").onclick = () => $("caisse").close();
+$("commander").onclick = () => { if (!panier) return $("caisse").close(); $("c-note").textContent = "Exemple fictif, aucune commande envoyée"; };
+
+allumer(actif, true);
+</script>
+</body>
+</html>
